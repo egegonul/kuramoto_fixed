@@ -1,0 +1,30 @@
+# Node mapping for fa.bench
+
+## INPUTS
+Node 1: A (INPUT)
+Node 2: B (INPUT)
+Node 3: CI (INPUT)
+
+## OUTPUTS
+Node 18: SUM (OUTPUT)
+Node 20: CO (OUTPUT)
+
+## INTERNAL NODES
+Node 4: G1 (INTERNAL)
+Node 6: G2 (INTERNAL)
+Node 8: G3 (INTERNAL)
+Node 10: G4 (INTERNAL)
+Node 12: G5 (INTERNAL)
+Node 14: G6 (INTERNAL)
+Node 16: G7 (INTERNAL)
+
+## FIXED SPINS
+Node 5: ANC1 (FIXED)
+Node 7: ANC2 (FIXED)
+Node 9: ANC3 (FIXED)
+Node 11: ANC4 (FIXED)
+Node 13: ANC5 (FIXED)
+Node 15: ANC6 (FIXED)
+Node 17: ANC7 (FIXED)
+Node 19: ANC8 (FIXED)
+Node 21: ANC9 (FIXED)

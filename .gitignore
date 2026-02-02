@@ -1,0 +1,31 @@
+# Compiled binaries
+kuramoto
+*.o
+*.out
+
+# Data files (optional - remove if you want to include them)
+*.dat
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+

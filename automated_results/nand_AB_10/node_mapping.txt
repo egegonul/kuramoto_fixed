@@ -1,0 +1,13 @@
+# Node mapping for nand.bench
+
+## INPUTS
+Node 1: A (INPUT)
+Node 2: B (INPUT)
+
+## OUTPUTS
+Node 3: G1 (OUTPUT)
+
+## INTERNAL NODES
+
+## FIXED SPINS
+Node 4: ANC1 (FIXED)

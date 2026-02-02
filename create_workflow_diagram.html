@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experimental Setup Workflow</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: white;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            width: 1200px;
+            height: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .step {
+            position: absolute;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .step-content {
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 1.6;
+        }
+        
+        .step1 {
+            top: 50px;
+            left: 50px;
+            width: 200px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .step2 {
+            top: 50px;
+            left: 350px;
+            width: 200px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .step3 {
+            top: 50px;
+            left: 650px;
+            width: 200px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .step4 {
+            top: 50px;
+            left: 950px;
+            width: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .step5 {
+            top: 350px;
+            left: 950px;
+            width: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .step6 {
+            top: 350px;
+            left: 650px;
+            width: 200px;
+            background: linear-gradient(135deg, #ffc371 0%, #ff5f6d 100%);
+        }
+        
+        .step7 {
+            top: 350px;
+            left: 350px;
+            width: 200px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .step8 {
+            top: 350px;
+            left: 50px;
+            width: 200px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .arrow {
+            position: absolute;
+            stroke: #333;
+            stroke-width: 3;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+        
+        .iteration-box {
+            position: absolute;
+            top: 600px;
+            left: 300px;
+            width: 600px;
+            padding: 20px;
+            background: #f8f9fa;
+            border: 3px dashed #6c757d;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .iteration-text {
+            font-size: 16px;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 8px;
+            border-radius: 5px;
+            margin-top: 5px;
+            font-size: 11px;
+            text-align: left;
+        }
+        
+        .equation {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 13px;
+            background: #fff3cd;
+            padding: 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+        }
+        
+        .title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">Experimental Setup Workflow</div>
+    
+    <div class="container">
+        <!-- Step 1: BENCH Circuit -->
+        <div class="step step1">
+            <div class="step-title">1. BENCH Circuit</div>
+            <div class="step-content">
+                Logic circuit description
+                <div class="code-snippet">
+INPUT(A)<br>
+INPUT(B)<br>
+OUTPUT(G1)<br>
+G1=NAND(A,B)
+                </div>
+            </div>
+        </div>
+        
+        <!-- Step 2: Graph Conversion -->
+        <div class="step step2">
+            <div class="step-title">2. Graph Conversion</div>
+            <div class="step-content">
+                Convert to<br>
+                coupling graph<br>
+                (nodes + edges)
+            </div>
+        </div>
+        
+        <!-- Step 3: Ising Mapping -->
+        <div class="step step3">
+            <div class="step-title">3. Ising Mapping</div>
+            <div class="step-content">
+                Map to coupled<br>
+                Kuramoto oscillators<br>
+                with weights
+            </div>
+        </div>
+        
+        <!-- Step 4: ODE Setup -->
+        <div class="step step4">
+            <div class="step-title">4. ODE Setup</div>
+            <div class="step-content">
+                Initialize random<br>
+                phases θ<sub>i</sub>(0)<br>
+                Set coupling K<sub>ij</sub>
+            </div>
+        </div>
+        
+        <!-- Step 5: Simulation -->
+        <div class="step step5">
+            <div class="step-title">5. Simulation</div>
+            <div class="step-content">
+                Numerical integration<br>
+                (Forward Euler)
+                <div class="equation">
+                    θ<sub>i</sub>(t+dt) = θ<sub>i</sub>(t) + ω<sub>i</sub>dt + ...
+                </div>
+            </div>
+        </div>
+        
+        <!-- Step 6: Equilibrium -->
+        <div class="step step6">
+            <div class="step-title">6. Equilibrium</div>
+            <div class="step-content">
+                Oscillators converge<br>
+                to synchronized<br>
+                phase clusters
+            </div>
+        </div>
+        
+        <!-- Step 7: Phase Mapping -->
+        <div class="step step7">
+            <div class="step-title">7. Phase → Spin</div>
+            <div class="step-content">
+                Map phases to<br>
+                Ising spins:<br>
+                90° → 1, 270° → 0
+            </div>
+        </div>
+        
+        <!-- Step 8: Logic Evaluation -->
+        <div class="step step8">
+            <div class="step-title">8. Evaluation</div>
+            <div class="step-content">
+                Evaluate as<br>
+                logic solution<br>
+                (legal/illegal)
+            </div>
+        </div>
+        
+        <!-- Arrows -->
+        <svg width="1200" height="800" style="position: absolute; top: 0; left: 0; pointer-events: none;">
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#333" />
+                </marker>
+            </defs>
+            
+            <!-- Horizontal arrows (top row) -->
+            <path class="arrow" d="M 270 130 L 330 130" />
+            <path class="arrow" d="M 570 130 L 630 130" />
+            <path class="arrow" d="M 870 130 L 930 130" />
+            
+            <!-- Down arrow from step 4 -->
+            <path class="arrow" d="M 1050 230 L 1050 330" />
+            
+            <!-- Horizontal arrows (bottom row, right to left) -->
+            <path class="arrow" d="M 930 430 L 870 430" />
+            <path class="arrow" d="M 630 430 L 570 430" />
+            <path class="arrow" d="M 330 430 L 270 430" />
+            
+            <!-- Back arrow from step 8 to step 4 -->
+            <path class="arrow" d="M 150 330 L 150 280 Q 150 250 180 250 L 1020 250 Q 1050 250 1050 220" stroke-dasharray="5,5" stroke="#999"/>
+        </svg>
+        
+        <!-- Iteration box -->
+        <div class="iteration-box">
+            <div class="iteration-text">
+                ⟲ Repeat 100 times with random initial conditions<br>
+                to build statistical distribution of results
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Print to PDF when page loads
+        window.onload = function() {
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        };
+    </script>
+</body>
+</html>
+
+
+

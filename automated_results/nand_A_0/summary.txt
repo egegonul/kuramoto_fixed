@@ -1,0 +1,36 @@
+=== Summary of 5 Simulation Iterations ===
+
+Performance Metrics:
+  Completion Time (seconds): min=0.332, max=0.359, avg=0.344, std=0.009
+  Minimum Hamiltonian: min=-27.00, max=-27.00, avg=-27.00, std=0.00
+  Cut Size: min=-18.00, max=-18.00, avg=-18.00, std=0.00
+  Cut Ratio (%): min=-22.22, max=-22.22, avg=-22.22, std=0.00
+
+Node Clustering Analysis:
+
+INPUT Nodes:
+  Consistently in Cluster 1 (TRUE):
+    A (Node 1): 80.0% consistent
+    B (Node 2): 80.0% consistent
+  Consistently in Cluster 2 (FALSE):
+    CI (Node 3): 60.0% consistent
+
+OUTPUT Nodes:
+  Consistently in Cluster 1 (TRUE):
+    CO (Node 20): 100.0% consistent
+  Consistently in Cluster 2 (FALSE):
+    SUM (Node 18): 100.0% consistent
+
+INTERNAL Nodes:
+  Consistently in Cluster 1 (TRUE):
+    G2 (Node 6): 80.0% consistent
+    G3 (Node 8): 80.0% consistent
+    G5 (Node 12): 60.0% consistent
+    G6 (Node 14): 100.0% consistent
+    G7 (Node 16): 100.0% consistent
+  Consistently in Cluster 2 (FALSE):
+    G1 (Node 4): 60.0% consistent
+    G4 (Node 10): 60.0% consistent
+
+Most Stable Solution (Lowest Hamiltonian):
+  Iteration 1 with Hamiltonian = -27.00

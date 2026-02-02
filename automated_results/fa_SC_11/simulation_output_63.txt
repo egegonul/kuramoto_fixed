@@ -1,0 +1,39 @@
+Possible stable solutions: 0.250 0.750 
+Read 11 fixed oscillators from file fixed_oscillators.txt
+Fixed oscillators:
+Oscillator 5 fixed to phase 0.250
+Oscillator 7 fixed to phase 0.250
+Oscillator 9 fixed to phase 0.250
+Oscillator 11 fixed to phase 0.250
+Oscillator 13 fixed to phase 0.250
+Oscillator 15 fixed to phase 0.250
+Oscillator 17 fixed to phase 0.250
+Oscillator 19 fixed to phase 0.250
+Oscillator 21 fixed to phase 0.250
+Oscillator 18 fixed to phase 0.250
+Oscillator 20 fixed to phase 0.250
+Running simulation with 21 nodes and 100002 time steps...
+Simulation completed in 0.427 seconds
+Minimum Hamiltonian: -23.00
+
+Grouped Nodes Based on Final Phases:
+Cluster center 0.250 cycles (90.0°): Nodes 3 4 5 6 7 8 9 11 12 13 14 15 17 18 19 20 21 
+Cluster center 0.750 cycles (270.0°): Nodes 1 2 10 16 
+
+Hamiltonian of the generated solution: -23.00
+Cut size of the generated solution: -16.00
+
+--- Max-Cut Analysis ---
+Max-Cut size: 16.00
+Total edge weight in graph: 81.00
+Cut ratio (cut weight / total weight): -19.75%
+Edges in cut: 22 out of 50 total edges
+
+Partition details:
+Set 1 contains 17 nodes: 3 4 5 6 7 8 9 11 12 13 14 15 17 18 19 20 21 
+Set 2 contains 4 nodes: 1 2 10 16 
+
+Output data files created for external plotting:
+- phase_evolution.dat
+- hamiltonian.dat
+- ks_modulation.dat

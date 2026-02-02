@@ -1,0 +1,21 @@
+# Node mapping for ha.bench
+
+## INPUTS
+Node 1: A (INPUT)
+Node 2: B (INPUT)
+
+## OUTPUTS
+Node 9: SUM (OUTPUT)
+Node 11: CARRY (OUTPUT)
+
+## INTERNAL NODES
+Node 3: G1 (INTERNAL)
+Node 5: G2 (INTERNAL)
+Node 7: G3 (INTERNAL)
+
+## FIXED SPINS
+Node 4: ANC1 (FIXED)
+Node 6: ANC2 (FIXED)
+Node 8: ANC3 (FIXED)
+Node 10: ANC4 (FIXED)
+Node 12: ANC5 (FIXED)

@@ -1,0 +1,395 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{caption}
+
+\geometry{margin=1in}
+
+\title{Reversible Logic Circuit Simulation Using Kuramoto Oscillators:\\
+Analysis of Fixed Input/Output Configurations}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Reversible logic circuits can be modeled using coupled Kuramoto oscillators, where each node in the circuit corresponds to an oscillator. The phase of each oscillator represents the logic state (0 or 1) of the corresponding node. By fixing certain oscillators to specific phases and allowing others to evolve freely, we can observe how the system settles into configurations that satisfy the circuit's logic constraints.
+
+In this study, we examine three fundamental reversible logic circuits:
+\begin{itemize}
+    \item \textbf{NAND Gate}: A 2-input, 1-output gate
+    \item \textbf{Half Adder (HA)}: A 2-input, 2-output adder circuit
+    \item \textbf{Full Adder (FA)}: A 3-input, 2-output adder circuit
+\end{itemize}
+
+For each circuit, we fix various combinations of inputs and outputs and observe the distribution of free node values across 100 simulation runs.
+
+\section{Methodology}
+
+Each simulation consists of the following steps:
+\begin{enumerate}
+    \item Convert the circuit from BENCH format to a Kuramoto oscillator network
+    \item Fix specific nodes (inputs or outputs) to desired logic values (0 or 1)
+    \item Run the Kuramoto dynamics until the system reaches equilibrium
+    \item Classify oscillators into two clusters based on their final phases:
+    \begin{itemize}
+        \item Cluster 1: Phase $\approx 90°$ (logic 1)
+        \item Cluster 2: Phase $\approx 270°$ (logic 0)
+    \end{itemize}
+    \item Record the logic values of all free nodes
+    \item Repeat 100 times to build statistical distributions
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{experimental_setup.pdf}
+\caption{Experimental workflow showing the complete process from BENCH circuit description through Kuramoto oscillator simulation to logic state evaluation. The workflow converts logic circuits to coupled oscillators, simulates the dynamics using numerical integration (Forward Euler method), and maps equilibrium phases to Ising spins representing logic states. This process is repeated 100 times with random initial conditions to build statistical distributions.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Results}
+
+\subsection{NAND Gate}
+
+The NAND gate has two inputs (A, B) and one output (G1). The truth table for NAND is:
+
+\begin{center}
+\begin{tabular}{cc|c}
+\toprule
+A & B & G1 \\
+\midrule
+0 & 0 & 1 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{circuit_graphs/nand_graph.pdf}
+\caption{Ising graph representation of the NAND gate circuit. Nodes represent logic signals (inputs in green, output in blue, internal gates in red), and edges represent coupling between oscillators with weights encoding the logic constraints.}
+\label{fig:nand_graph}
+\end{figure}
+
+\subsubsection{Fixed Input Combinations}
+
+We first examine the behavior when both inputs are fixed to specific combinations.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/nand_AB_00.pdf}
+    \caption{A=0, B=0}
+    \label{fig:nand_ab_00}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/nand_AB_01.pdf}
+    \caption{A=0, B=1}
+    \label{fig:nand_ab_01}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/nand_AB_10.pdf}
+    \caption{A=1, B=0}
+    \label{fig:nand_ab_10}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/nand_AB_11.pdf}
+    \caption{A=1, B=1}
+    \label{fig:nand_ab_11}
+\end{subfigure}
+\caption{NAND gate output distribution for all input combinations}
+\label{fig:nand_inputs}
+\end{figure}
+
+\textbf{Analysis:} When both inputs are fixed, the output G1 should follow the NAND truth table. For inputs (0,0), (0,1), and (1,0), the output should be 1, while for input (1,1), the output should be 0. The histograms show the frequency with which the system converges to the correct output value across 100 runs. High convergence rates indicate that the Kuramoto oscillator model successfully captures the NAND logic behavior.
+
+\subsubsection{Fixed Output}
+
+Next, we examine what happens when the output is fixed and the inputs are free to vary.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/nand_G1_0.pdf}
+    \caption{G1=0 (output fixed to 0)}
+    \label{fig:nand_g1_0}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/nand_G1_1.pdf}
+    \caption{G1=1 (output fixed to 1)}
+    \label{fig:nand_g1_1}
+\end{subfigure}
+\caption{NAND gate input distribution for fixed output values}
+\label{fig:nand_outputs}
+\end{figure}
+
+\textbf{Analysis:} When G1=0 is fixed, the only valid input combination is A=1, B=1. The histogram should show high frequency for this combination. When G1=1 is fixed, any of the three input combinations (0,0), (0,1), or (1,0) are valid, so we expect to see the distribution spread across these three possibilities. This demonstrates the reversible nature of the computation---the system can work backwards from outputs to determine valid inputs.
+
+\subsection{Half Adder (HA)}
+
+The half adder performs binary addition of two single bits, producing a sum (SUM) and carry (CARRY) output. Its truth table is:
+
+\begin{center}
+\begin{tabular}{cc|cc}
+\toprule
+A & B & SUM & CARRY \\
+\midrule
+0 & 0 & 0 & 0 \\
+0 & 1 & 1 & 0 \\
+1 & 0 & 1 & 0 \\
+1 & 1 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{circuit_graphs/ha_graph.pdf}
+\caption{Ising graph representation of the half adder circuit. The circuit is composed of multiple NAND gates, resulting in a more complex coupling structure with internal nodes mediating the computation between inputs and outputs.}
+\label{fig:ha_graph}
+\end{figure}
+
+\subsubsection{Fixed Input Combinations}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/ha_AB_00.pdf}
+    \caption{A=0, B=0}
+    \label{fig:ha_ab_00}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/ha_AB_11.pdf}
+    \caption{A=1, B=1}
+    \label{fig:ha_ab_11}
+\end{subfigure}
+\caption{Half adder output distribution for selected input combinations}
+\label{fig:ha_inputs}
+\end{figure}
+
+\textbf{Analysis:} For input combination (0,0), the expected outputs are SUM=0 and CARRY=0. For input combination (1,1), the expected outputs are SUM=0 and CARRY=1. The histograms reveal how consistently the oscillator network converges to these correct output states. The half adder is more complex than a simple NAND gate, involving multiple internal gates, so the convergence behavior provides insight into how well the Kuramoto model handles more intricate logic structures.
+
+\subsubsection{Fixed Output Combinations}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/ha_SC_00.pdf}
+    \caption{SUM=0, CARRY=0}
+    \label{fig:ha_sc_00}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/ha_SC_01.pdf}
+    \caption{SUM=0, CARRY=1}
+    \label{fig:ha_sc_01}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/ha_SC_10.pdf}
+    \caption{SUM=1, CARRY=0}
+    \label{fig:ha_sc_10}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/ha_SC_11.pdf}
+    \caption{SUM=1, CARRY=1}
+    \label{fig:ha_sc_11}
+\end{subfigure}
+\caption{Half adder input distribution for fixed output combinations}
+\label{fig:ha_outputs}
+\end{figure}
+
+\textbf{Analysis:} When both outputs are fixed simultaneously, we observe how the system determines valid input combinations:
+\begin{itemize}
+    \item \textbf{SUM=0, CARRY=0}: Only valid input is (0,0). The system should strongly converge to this single solution.
+    \item \textbf{SUM=0, CARRY=1}: Only valid input is (1,1). Again, a unique solution exists.
+    \item \textbf{SUM=1, CARRY=0}: Valid inputs are (0,1) and (1,0). The distribution should show both symmetric cases.
+    \item \textbf{SUM=1, CARRY=1}: This combination is logically impossible for a half adder---no input produces it. The system behavior here reveals how it handles contradictory constraints.
+\end{itemize}
+
+These results demonstrate true reversible computation---the system works backwards from fully specified outputs to determine valid inputs, revealing the complete input-output relationship of the half adder.
+
+\subsection{Full Adder (FA)}
+
+The full adder adds three single bits (A, B, and carry-in CI), producing a sum (SUM) and carry-out (CO). Its truth table is:
+
+\begin{center}
+\begin{tabular}{ccc|cc}
+\toprule
+A & B & CI & SUM & CO \\
+\midrule
+0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 1 & 0 \\
+0 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 0 & 1 \\
+1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 1 \\
+1 & 1 & 0 & 0 & 1 \\
+1 & 1 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{circuit_graphs/fa_graph.pdf}
+\caption{Ising graph representation of the full adder circuit. This circuit demonstrates increased complexity with three inputs and multiple internal gate nodes, creating a richer network topology for the Kuramoto oscillator system to navigate.}
+\label{fig:fa_graph}
+\end{figure}
+
+\subsubsection{Fixed Input Combinations}
+
+We examine representative input combinations to verify full adder logic implementation through forward computation.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_in_000.pdf}
+    \caption{ABC=000 (Expected: SUM=0, CO=0)}
+    \label{fig:fa_in_000}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_in_001.pdf}
+    \caption{ABC=001 (Expected: SUM=1, CO=0)}
+    \label{fig:fa_in_001}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_in_110.pdf}
+    \caption{ABC=110 (Expected: SUM=0, CO=1)}
+    \label{fig:fa_in_110}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_in_111.pdf}
+    \caption{ABC=111 (Expected: SUM=1, CO=1)}
+    \label{fig:fa_in_111}
+\end{subfigure}
+\caption{Full adder output distribution for selected input combinations. Each histogram shows the convergence frequency across 100 simulation runs.}
+\label{fig:fa_inputs}
+\end{figure}
+
+\textbf{Expected Results:}
+
+For forward computation with fixed inputs, each input combination should produce a unique output:
+\begin{itemize}
+    \item \textbf{ABC=000}: Expected output SUM=0, CO=0
+    \item \textbf{ABC=001}: Expected output SUM=1, CO=0
+    \item \textbf{ABC=110}: Expected output SUM=0, CO=1
+    \item \textbf{ABC=111}: Expected output SUM=1, CO=1
+\end{itemize}
+
+The histograms show the distribution of results across 100 simulation runs. Legal results (matching the expected output) appear as dominant peaks, while illegal results (incorrect outputs) indicate convergence failures. The error rates and distribution patterns are visible in the figures.
+
+\subsubsection{Fixed Output Combinations}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_out_00.pdf}
+    \caption{SUM=0, CO=0}
+    \label{fig:fa_out_00}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_out_01.pdf}
+    \caption{SUM=0, CO=1}
+    \label{fig:fa_out_01}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_out_10.pdf}
+    \caption{SUM=1, CO=0}
+    \label{fig:fa_out_10}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{histogram_pdfs/fa_out_11.pdf}
+    \caption{SUM=1, CO=1}
+    \label{fig:fa_out_11}
+\end{subfigure}
+\caption{Full adder input distribution for fixed output combinations}
+\label{fig:fa_outputs}
+\end{figure}
+
+\textbf{Expected Results:}
+
+For reverse computation with fixed outputs, the system should identify valid input combinations:
+\begin{itemize}
+    \item \textbf{SUM=0, CO=0}: Only input 000 is valid (unique solution)
+    \item \textbf{SUM=0, CO=1}: Valid inputs are 011, 101, 110 (3 solutions)
+    \item \textbf{SUM=1, CO=0}: Valid inputs are 001, 010, 100 (3 solutions)
+    \item \textbf{SUM=1, CO=1}: Only input 111 is valid (unique solution)
+\end{itemize}
+
+The histograms show how the system explores the solution space across 100 runs. For unique-solution cases, high convergence to the correct input indicates successful reverse computation. For multiple-solution cases, distribution across the valid inputs reveals the system's exploration behavior. Error rates are visible in the figures.
+
+\subsection{4-bit Adder}
+
+The 4-bit adder represents a significant increase in complexity, with 8 inputs (A0-A3, B0-B3) and 5 outputs (S0-S3, CO3). With 256 possible input combinations and 32 possible output states, this circuit tests the limits of the Kuramoto oscillator approach.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{circuit_graphs/adder4_graph.pdf}
+\caption{Ising graph representation of the 4-bit adder circuit. The significant increase in nodes and edges compared to simpler circuits illustrates the scalability challenge. The complex coupling network reflects the hierarchical structure of cascaded full adders with carry propagation.}
+\label{fig:adder4_graph}
+\end{figure}
+
+\textbf{Complexity Limits:}
+
+Due to the significant increase in circuit complexity---8 inputs creating 256 possible combinations constrained by 5 simultaneous outputs---the Ising machine approach becomes dysfunctional at this scale. The simulation results show that the majority of convergences are to illegal states, indicating that the oscillator network fails to reliably satisfy the 4-bit adder constraints. The complex energy landscape with numerous local minima prevents consistent convergence to valid solutions, demonstrating a fundamental scalability limitation of the current approach.
+
+\section{Discussion}
+
+\subsection{Convergence and Reliability}
+
+The histograms provide quantitative measures of how reliably the Kuramoto oscillator model converges to correct logic states. Key observations include:
+
+\begin{itemize}
+    \item \textbf{Forward computation} (fixed inputs $\rightarrow$ free outputs): When inputs are fully specified, the system should consistently converge to the unique correct output. High-frequency peaks in these histograms indicate successful forward computation.
+    
+    \item \textbf{Reverse computation} (fixed outputs $\rightarrow$ free inputs): When all outputs are specified simultaneously, the constraint satisfaction problem becomes well-defined. For cases with unique solutions (e.g., HA with SUM=0,CARRY=0), the system should converge to a single input combination. For cases with multiple valid solutions, the distribution reveals how the system explores the solution space.
+    
+    \item \textbf{Impossible constraints}: Some output combinations may be logically impossible (e.g., HA with SUM=1,CARRY=1). The system's behavior in these cases reveals how it handles contradictory constraints---it may fail to converge, distribute across near-valid states, or exhibit other characteristic behaviors.
+    
+    \item \textbf{Circuit complexity}: Comparing NAND (1 output), HA (2 outputs), FA (2 outputs), and 4-bit adder (5 outputs) shows how circuit complexity and solution space size affect convergence behavior. Larger circuits with more outputs impose stronger constraints on inputs.
+\end{itemize}
+
+\subsection{Physical Interpretation}
+
+The Kuramoto oscillator model provides a physical analog for logic computation:
+\begin{itemize}
+    \item Each logic gate introduces coupling between oscillators
+    \item Fixed nodes act as external driving forces
+    \item The system's energy landscape has minima corresponding to valid logic states
+    \item Thermal fluctuations or initial condition variations lead to the statistical distributions observed
+\end{itemize}
+
+\end{document}
+

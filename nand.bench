@@ -1,0 +1,7 @@
+INPUT(A)
+INPUT(B)
+
+OUTPUT(G1)
+
+
+G1= NAND(A,B)

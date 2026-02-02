@@ -1,0 +1,31 @@
+# Makefile for compiling the LaTeX report
+
+MAIN = report
+TEX = pdflatex
+BIBTEX = bibtex
+
+.PHONY: all clean view
+
+all: $(MAIN).pdf
+
+$(MAIN).pdf: $(MAIN).tex
+	$(TEX) $(MAIN).tex
+	$(TEX) $(MAIN).tex
+
+view: $(MAIN).pdf
+	xdg-open $(MAIN).pdf 2>/dev/null || open $(MAIN).pdf 2>/dev/null || echo "Please open $(MAIN).pdf manually"
+
+clean:
+	rm -f $(MAIN).aux $(MAIN).log $(MAIN).out $(MAIN).toc $(MAIN).bbl $(MAIN).blg $(MAIN).pdf
+
+cleanall: clean
+	rm -f *.aux *.log *.out *.toc *.bbl *.blg
+
+help:
+	@echo "Available targets:"
+	@echo "  all      - Compile the LaTeX document (default)"
+	@echo "  view     - Open the compiled PDF"
+	@echo "  clean    - Remove auxiliary files and PDF"
+	@echo "  cleanall - Remove all auxiliary files"
+	@echo "  help     - Show this help message"
+
