@@ -9,6 +9,10 @@ IMAGES_DIR="fa_complete_pdfs"
 NUM_ITERATIONS=100
 CIRCUIT="fa.bench"
 
+# Simulator selection: "" for default (GPU), "--cpu" for CPU, "--gpu" for GPU
+# Change this to "--cpu" if you don't have CUDA support
+SIMULATOR_FLAG=""
+
 # Create base output directory and images directory
 mkdir -p $OUTPUT_BASE_DIR
 mkdir -p $IMAGES_DIR
@@ -32,7 +36,7 @@ echo ""
 echo "Running: FA with A=0, B=0, CI=0"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_000"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:0 B:0 CI:0 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:0 B:0 CI:0 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_000.pdf
 cp $RESULT_DIR/fa_in_000.pdf $IMAGES_DIR/
@@ -41,7 +45,7 @@ cp $RESULT_DIR/fa_in_000.pdf $IMAGES_DIR/
 echo "Running: FA with A=0, B=0, CI=1"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_001"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:0 B:0 CI:1 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:0 B:0 CI:1 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_001.pdf
 cp $RESULT_DIR/fa_in_001.pdf $IMAGES_DIR/
@@ -50,7 +54,7 @@ cp $RESULT_DIR/fa_in_001.pdf $IMAGES_DIR/
 echo "Running: FA with A=0, B=1, CI=0"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_010"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:0 B:1 CI:0 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:0 B:1 CI:0 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_010.pdf
 cp $RESULT_DIR/fa_in_010.pdf $IMAGES_DIR/
@@ -59,7 +63,7 @@ cp $RESULT_DIR/fa_in_010.pdf $IMAGES_DIR/
 echo "Running: FA with A=0, B=1, CI=1"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_011"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:0 B:1 CI:1 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:0 B:1 CI:1 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_011.pdf
 cp $RESULT_DIR/fa_in_011.pdf $IMAGES_DIR/
@@ -68,7 +72,7 @@ cp $RESULT_DIR/fa_in_011.pdf $IMAGES_DIR/
 echo "Running: FA with A=1, B=0, CI=0"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_100"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:1 B:0 CI:0 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:1 B:0 CI:0 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_100.pdf
 cp $RESULT_DIR/fa_in_100.pdf $IMAGES_DIR/
@@ -77,7 +81,7 @@ cp $RESULT_DIR/fa_in_100.pdf $IMAGES_DIR/
 echo "Running: FA with A=1, B=0, CI=1"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_101"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:1 B:0 CI:1 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:1 B:0 CI:1 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_101.pdf
 cp $RESULT_DIR/fa_in_101.pdf $IMAGES_DIR/
@@ -86,7 +90,7 @@ cp $RESULT_DIR/fa_in_101.pdf $IMAGES_DIR/
 echo "Running: FA with A=1, B=1, CI=0"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_110"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:1 B:1 CI:0 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:1 B:1 CI:0 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_110.pdf
 cp $RESULT_DIR/fa_in_110.pdf $IMAGES_DIR/
@@ -95,7 +99,7 @@ cp $RESULT_DIR/fa_in_110.pdf $IMAGES_DIR/
 echo "Running: FA with A=1, B=1, CI=1"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_in_111"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix A:1 B:1 CI:1 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix A:1 B:1 CI:1 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_in_111.pdf
 cp $RESULT_DIR/fa_in_111.pdf $IMAGES_DIR/
@@ -114,7 +118,7 @@ echo ""
 echo "Running: FA with SUM=0, CO=0"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_out_00"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix SUM:0 CO:0 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix SUM:0 CO:0 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_out_00.pdf
 cp $RESULT_DIR/fa_out_00.pdf $IMAGES_DIR/
@@ -123,7 +127,7 @@ cp $RESULT_DIR/fa_out_00.pdf $IMAGES_DIR/
 echo "Running: FA with SUM=0, CO=1"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_out_01"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix SUM:0 CO:1 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix SUM:0 CO:1 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_out_01.pdf
 cp $RESULT_DIR/fa_out_01.pdf $IMAGES_DIR/
@@ -132,7 +136,7 @@ cp $RESULT_DIR/fa_out_01.pdf $IMAGES_DIR/
 echo "Running: FA with SUM=1, CO=0"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_out_10"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix SUM:1 CO:0 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix SUM:1 CO:0 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_out_10.pdf
 cp $RESULT_DIR/fa_out_10.pdf $IMAGES_DIR/
@@ -141,7 +145,7 @@ cp $RESULT_DIR/fa_out_10.pdf $IMAGES_DIR/
 echo "Running: FA with SUM=1, CO=1"
 RESULT_DIR="${OUTPUT_BASE_DIR}/fa_out_11"
 mkdir -p $RESULT_DIR
-./run.sh $CIRCUIT --fix SUM:1 CO:1 --iterations $NUM_ITERATIONS
+./run.sh $CIRCUIT $SIMULATOR_FLAG --fix SUM:1 CO:1 --iterations $NUM_ITERATIONS
 mv simulation_results/* $RESULT_DIR/
 mv $RESULT_DIR/clamped_to_free_histogram.pdf $RESULT_DIR/fa_out_11.pdf
 cp $RESULT_DIR/fa_out_11.pdf $IMAGES_DIR/

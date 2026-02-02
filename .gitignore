@@ -29,3 +29,21 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Result directories
+automated_results/
+fa_complete_results/
+fa_complete_pdfs/
+results_ha/
+histogram_images/
+histogram_pdfs/
+circuit_graphs/
+
+# Generated image files
+*.png
+
+# Generated text output
+simulation_output.txt
+rudy.txt
+fixed_oscillators.txt
+node_mapping.txt
+

@@ -1,16 +1,18 @@
 #!/bin/bash
 
 # Script to run all clamping combinations for a circuit
-# Usage: ./run_all_combinations.sh <bench_file> <num_iterations>
+# Usage: ./run_all_combinations.sh <bench_file> [num_iterations] [--cpu|--gpu]
 
 set -e  # Exit on error
 
 # Check arguments
 if [ $# -lt 1 ]; then
-    echo "Usage: $0 <bench_file> [num_iterations]"
+    echo "Usage: $0 <bench_file> [num_iterations] [--cpu|--gpu]"
     echo ""
     echo "Example:"
     echo "  $0 fa.bench 100"
+    echo "  $0 fa.bench 100 --cpu    # Use CPU version"
+    echo "  $0 fa.bench 100 --gpu    # Use GPU/CUDA version (default)"
     echo ""
     echo "This script will:"
     echo "  1. Parse the circuit to find all inputs and outputs"
@@ -23,6 +25,14 @@ fi
 BENCH_FILE=$1
 NUM_ITERATIONS=${2:-100}  # Default to 100 iterations
 SCRIPT_DIR=$(dirname "$0")
+
+# Simulator selection: "" for default (GPU), "--cpu" for CPU, "--gpu" for GPU
+SIMULATOR_FLAG=""
+if [ "$3" == "--cpu" ]; then
+    SIMULATOR_FLAG="--cpu"
+elif [ "$3" == "--gpu" ]; then
+    SIMULATOR_FLAG="--gpu"
+fi
 
 # Extract circuit name from bench file
 CIRCUIT_NAME=$(basename "$BENCH_FILE" .bench)
@@ -126,7 +136,7 @@ for combo in "${INPUT_COMBINATIONS[@]}"; do
     echo "  Clamping: $fix_args"
     
     # Run simulation
-    ./run.sh "$BENCH_FILE" --fix $fix_args --iterations "$NUM_ITERATIONS" > "${combo_dir}/run_log.txt" 2>&1
+    ./run.sh "$BENCH_FILE" $SIMULATOR_FLAG --fix $fix_args --iterations "$NUM_ITERATIONS" > "${combo_dir}/run_log.txt" 2>&1
     
     # Move histogram to combo directory
     if [ -f "simulation_results/clamped_to_free_histogram.png" ]; then
@@ -167,7 +177,7 @@ for combo in "${OUTPUT_COMBINATIONS[@]}"; do
     echo "  Clamping: $fix_args"
     
     # Run simulation
-    ./run.sh "$BENCH_FILE" --fix $fix_args --iterations "$NUM_ITERATIONS" > "${combo_dir}/run_log.txt" 2>&1
+    ./run.sh "$BENCH_FILE" $SIMULATOR_FLAG --fix $fix_args --iterations "$NUM_ITERATIONS" > "${combo_dir}/run_log.txt" 2>&1
     
     # Move histogram to combo directory
     if [ -f "simulation_results/clamped_to_free_histogram.png" ]; then
